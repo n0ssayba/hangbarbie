@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HangBarbie - Jeu</title>
+  <link rel="stylesheet" href="/style/game.css">
+</head>
+<body class="{{.Level}}">
+<div class="box">
+  <h1 class="title">HangBarbie</h1>
+
+  {{if eq .Status "en cours"}}
+
+    <div class="top">
+      <div class="badge">Niveau : {{.Level}}</div>
+      <div class="badge">Erreurs : {{.Erreurs}} / {{.MaxErreurs}}</div>
+    </div>
+
+    <div class="mot">{{.MotMasque}}</div>
+
+    <div class="row">
+      <div class="panel">
+        <form action="/guess" method="POST">
+          <label>Ta lettre :</label><br><br>
+          <input type="text" name="lettre" maxlength="1" required autofocus autocomplete="off">
+          <button type="submit">Envoyer</button>
+        </form>
+
+        <p class="small">Lettres jouées :</p>
+        <div>
+          {{range .LettresTestees}}
+            <span class="chip">{{.}}</span>
+          {{end}}
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="smallTitle">Le Pendu</h3>
+
+        <svg viewBox="0 0 320 260">
+          <line class="soft" x1="30" y1="240" x2="290" y2="240"/>
+
+          {{if ge .HangStage 1}}
+          <line class="line" x1="60" y1="240" x2="140" y2="240"/>
+          {{end}}
+
+          {{if ge .HangStage 2}}
+          <line class="line" x1="80" y1="240" x2="80" y2="30"/>
+          {{end}}
+
+          {{if ge .HangStage 3}}
+          <line class="line" x1="80" y1="30" x2="210" y2="30"/>
+          {{end}}
+
+          {{if ge .HangStage 4}}
+          <line class="line" x1="210" y1="30" x2="210" y2="60"/>
+          {{end}}
+
+          {{if ge .HangStage 5}}
+          <circle class="line" cx="210" cy="85" r="22"/>
+          {{end}}
+
+          {{if ge .HangStage 6}}
+          <line class="line" x1="210" y1="108" x2="210" y2="165"/>
+          {{end}}
+
+          {{if ge .HangStage 7}}
+          <line class="line" x1="210" y1="125" x2="180" y2="145"/>
+          {{end}}
+
+          {{if ge .HangStage 8}}
+          <line class="line" x1="210" y1="125" x2="240" y2="145"/>
+          {{end}}
+
+          {{if ge .HangStage 9}}
+          <line class="line" x1="210" y1="165" x2="190" y2="205"/>
+          {{end}}
+
+          {{if ge .HangStage 10}}
+          <line class="line" x1="210" y1="165" x2="230" y2="205"/>
+          {{end}}
+        </svg>
+
+        <p class="hint">Astuce : plus le niveau est dur, plus Barbie a moins d’essais.</p>
+      </div>
+    </div>
+
+  {{else if eq .Status "gagne"}}
+    <h2 class="ok">BRAVO ! Tu as sauvé Barbie 🎀</h2>
+    <p class="result">Le mot était : <b>{{.MotSecret}}</b></p>
+    <a href="/new?level={{.Level}}"><button>Rejouer</button></a>
+
+  {{else if eq .Status "perdu"}}
+    <h2 class="ko">Oh non... Barbie est perdue 💔</h2>
+    <p class="result">Le mot était : <b>{{.MotSecret}}</b></p>
+    <a href="/new?level={{.Level}}"><button>Rejouer</button></a>
+  {{end}}
+
+  <div class="bottom">
+    <a class="link" href="/">Retour accueil</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+body{
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  text-align:center;
+  margin-top:35px;
+  color:#2d2d2d;
+}
+
+/* Level backgrounds = different pink vibes */
+body.easy{ background: linear-gradient(135deg,#fb7185,#f472b6,#fbcfe8); }
+body.medium{ background: linear-gradient(135deg,#f472b6,#f0abfc,#e9d5ff); }
+body.hard{ background: linear-gradient(135deg,#f0abfc,#c4b5fd,#fbcfe8); }
+
+.box{
+  width:780px;
+  max-width:92%;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #f5d0fe;
+  box-shadow:0 12px 30px rgba(0,0,0,.14);
+}
+
+.title{
+  margin:0 0 10px;
+  letter-spacing:2px;
+  font-weight:900;
+  font-size:40px;
+  color:#be185d;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:10px 0 14px;
+}
+
+.badge{
+  background:#fff0f6;
+  border:1px solid #fbcfe8;
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:900;
+  color:#9d174d;
+}
+
+.mot{
+  font-size:40px;
+  letter-spacing:10px;
+  font-weight:900;
+  margin:16px 0;
+  background:#fff0f6;
+  border:1px dashed #f0abfc;
+  border-radius:12px;
+  padding:12px;
+  color:#7a0046;
+}
+
+.row{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+.panel{
+  width:350px;
+  background:#fff5f9;
+  border:1px solid #fbcfe8;
+  border-radius:14px;
+  padding:14px;
+}
+
+.smallTitle{ margin:0 0 10px; font-size:15px; color:#9d174d; font-weight:900; }
+.small{ margin:10px 0 6px; color:#6b7280; font-size:14px; }
+.hint{ margin:10px 0 0; font-size:13px; color:#6b7280; }
+
+input{
+  width:44px;
+  font-size:20px;
+  text-align:center;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #f0abfc;
+}
+
+button{
+  font-size:16px;
+  padding:9px 14px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  background:#ec4899;
+  color:#fff;
+  margin-left:6px;
+  font-weight:900;
+}
+
+button:hover{ filter:brightness(0.95); }
+
+.chip{
+  display:inline-block;
+  padding:5px 10px;
+  margin:5px 4px 0 0;
+  border-radius:999px;
+  background:#fde7f3;
+  border:1px solid #f0abfc;
+  font-weight:900;
+  font-size:13px;
+  color:#9d174d;
+}
+
+/* SVG hangman in pink */
+svg{ width:100%; }
+.line{ stroke:#ec4899; stroke-width:6; stroke-linecap:round; fill:none; }
+.soft{ stroke:#f0abfc; stroke-width:6; stroke-linecap:round; fill:none; }
+
+.ok{ color:#16a34a; font-size:26px; font-weight:900; }
+.ko{ color:#be123c; font-size:26px; font-weight:900; }
+.result{ color:#444; }
+
+.bottom{ margin-top:14px; }
+.link{ color:#9d174d; text-decoration:none; font-weight:900; }
+.link:hover{ text-decoration:underline; }
